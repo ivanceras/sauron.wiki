@@ -1,3 +1,5 @@
+# Sauron Architecture
+
 Sauron programs always look something like this:
 
 ```bob

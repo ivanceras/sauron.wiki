@@ -1,3 +1,5 @@
+# Introduction
+
 Sauron is a web framework written in rust, which can compile to webassembly to help you create robust websites and web apps.
 
 This guide will:
@@ -6,24 +8,23 @@ This guide will:
 # A Quick Example
 
 ```rust
-use log::trace;
-use sauron::html::attributes::attr;
 use sauron::html::text;
 use sauron::prelude::*;
-use sauron::{Cmd, Component, Node, Program};
+use sauron::{node, Cmd, Component, Node, Program};
 
 #[derive(Debug)]
 pub enum Msg {
-    Click,
+    Increment,
+    Decrement,
 }
 
 pub struct App {
-    click_count: u32,
+    count: i32,
 }
 
 impl App {
     pub fn new() -> Self {
-        App { click_count: 0 }
+        App { count: 0 }
     }
 }
 
@@ -31,28 +32,29 @@ impl Component<Msg> for App {
     fn view(&self) -> Node<Msg> {
         node! {
             <main>
-                <h1>"Minimal example"</h1>
-                <div class="some-class" id="some-id" {attr("data-id", 1)}>
-                    <input class="client"
-                            type="button"
-                            value="Click me!"
-                            key=1
-                            on_click={|_| {
-                                trace!("Button is clicked");
-                                Msg::Click
-                            }}
-                    />
-                    <div>{text(format!("Clicked: {}", self.click_count))}</div>
-                    <input type="text" value={self.click_count}/>
-                </div>
+                <input type="button"
+                    value="+"
+                    key=1
+                    on_click={|_| {
+                        Msg::Increment
+                    }}
+                />
+                <div>{text(self.count)}</div>
+                <input type="button"
+                    value="-"
+                    key=1
+                    on_click={|_| {
+                        Msg::Decrement
+                    }}
+                />
             </main>
         }
     }
 
     fn update(&mut self, msg: Msg) -> Cmd<Self, Msg> {
-        trace!("App is updating with msg: {:?}", msg);
         match msg {
-            Msg::Click => self.click_count += 1,
+            Msg::Increment => self.count += 1,
+            Msg::Decrement => self.count -= 1,
         }
         Cmd::none()
     }
