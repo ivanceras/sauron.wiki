@@ -1,6 +1,6 @@
 #!/bin/bash
 
-. ./generate_site.sh
+. ./generate_html.sh
 cd $dest_dir
 
 tinysearch index.json
