@@ -5,19 +5,27 @@ The complete code is found [here](https://github.com/ivanceras/sauron/tree/maste
 
 
 I assume you already installed rust and cargo binaries already.
+If not, then you can install by issuing the following command from your terminal.
 
+```sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+```
+
+
+To create a rust project with sub code in it. Issue the command:
 ```sh
 cargo new --lib counter
 ```
-This command will create a library stub project in rust.
-Edit the `Cargo.toml` file to set the library crate-type to `cdylib`. More on this later.
+This will create a library crate with `counter` as the package name.
+
+Edit the `Cargo.toml` file to set the library crate-type to `cdylib`[^0].
 
 
 ```toml
 [package]
 name = "counter"
 version = "0.1.0"
-authors = ["Jovansonlee Cesar <ivanceras@gmail.com>"]
+authors = ["Your name <urmail@provider.domain>"]
 edition = "2018"
 
 [lib]
@@ -62,18 +70,18 @@ impl Component<Msg> for App {
             <main>
                 <input type="button"
                     value="+"
-                    key=1
-                    on_click={|_| {
+                    key="inc"
+                    on_click=|_| {
                         Msg::Increment
-                    }}
+                    }
                 />
                 <div>{text(self.count)}</div>
                 <input type="button"
                     value="-"
-                    key=1
-                    on_click={|_| {
+                    key="dec"
+                    on_click=|_| {
                         Msg::Decrement
-                    }}
+                    }
                 />
             </main>
         }
@@ -124,4 +132,15 @@ wasm-pack build --release --target=web
 All of this is abstracted with `wasm-pack`, so we don't have to think about it.
 We only care about our js file `./pkg/counter.js` that is generated in `pkg` directory in our project folder.
 
+Next, we need to statically serve the `index.html` such that the browser can run the `.wasm`[^wasm] binary in the browser
+
+[^0]: use `cdylib` for crate-type if you want to build it as wasm entry point crate.
+If you also want this crate as a reusable component from your other crate, then you can add `rlib` as crate-type.
+
+    ```toml
+     [lib]
+    crate-type = ["cdylib", "rlib"]
+    ```
+
+[^wasm]: `wasm` files can not be executed in the browser unless serve from the same domain as the `index.html` which reference it.
 
