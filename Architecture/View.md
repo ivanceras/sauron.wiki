@@ -41,14 +41,18 @@ impl App{
 ```
 The second listing is a normal function call to build a DOM tree using the pattern.
 ```rust
+
 <tag_name>([<attributes>], [children_node])
+
 ```
 The function name is the tag of the html. The first argument is an array/vec of attributes.
 The second argument is an array/vec of child nodes.
 
 Attributes can be created using the pattern.
 ```rust
+
 <attribute_name>(value)
+
 ```
 The function name is the attribute name and the first argument is the attribute value.
 
