@@ -1,4 +1,4 @@
-## Buttons
+# Buttons
 
 Our first example is a counter that can be incremented or decremented.
 

@@ -1,4 +1,3 @@
-# Summary
 - [Introduction](Introduction.md)
 - [Architecture](Architecture.md)
     - [Quick start](Architecture/Quickstart.md)
