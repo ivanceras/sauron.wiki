@@ -1,4 +1,4 @@
-- [Introduction](Introduction.md)
+- [Introduction](index.md)
 - [Architecture](Architecture.md)
     - [Quick start](Architecture/Quickstart.md)
     - [Buttons](Architecture/Buttons.md)

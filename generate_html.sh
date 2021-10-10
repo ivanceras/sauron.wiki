@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cd ../tinker/ && ./install_local.sh && cd -
+
 base_dir="./"
 dest_dir="../sauron-rs.github.io/"
 
