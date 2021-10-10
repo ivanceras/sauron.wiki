@@ -1,4 +1,4 @@
-# Writing the view
+# View
 
 There are 2 major way to write views in sauron.
 The first one is using the `node!` macro which allows you to write an html like syntax.

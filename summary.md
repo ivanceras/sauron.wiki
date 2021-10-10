@@ -2,5 +2,6 @@
 - [Architecture](Architecture.md)
     - [Quick start](Architecture/Quickstart.md)
     - [Buttons](Architecture/Buttons.md)
-    - [Cmd](Architecture/Cmd.md)
+    - [Application](Architecture/Application.md)
+    - [Component](Architecture/Component.md)
     - [View](Architecture/View.md)

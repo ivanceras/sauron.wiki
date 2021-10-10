@@ -1,3 +1,4 @@
 highlight_theme = "ayu-light"
 show_summary = true
-title = "Sauron web framework"
+title = "Sauron"
+style_css = "minimal.css"
