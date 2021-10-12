@@ -3,17 +3,16 @@
 Sauron programs always look something like this:
 
 ```bob
-     .-------- Node ---------.
-    |                        |
-    |                        |
-    |                        V
-.--------.                .----------.
-| sauron |                | web      |
-`--------'                |   page   |
-    ^                     `----------'
-    |                        |
-     \                      /
-      `-------- Msg -------'
+
+    +-------+
+    | Model | <--- update ----.
+    +-------+                  |
+        |                    .---.
+        |                   ( Msg )
+        V                    `---'
+    +-------+                  |
+    |  View | ---- events ----'
+    +-------+
 ```
 Sauron program produces html Node tree to show on the screen.
 Events are sent back as messages of what is going on. "They clicked a button!"
