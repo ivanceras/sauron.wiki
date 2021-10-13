@@ -137,10 +137,10 @@ Next, we need to statically serve the `index.html` such that the browser can run
 [^0]: use `cdylib` for crate-type if you want to build it as wasm entry point crate.
 If you also want this crate as a reusable component from your other crate, then you can add `rlib` as crate-type.
 
-    ```toml
-     [lib]
-    crate-type = ["cdylib", "rlib"]
-    ```
+```toml
+[lib]
+crate-type = ["cdylib", "rlib"]
+```
 
 [^wasm]: `wasm` files can not be executed in the browser unless serve from the same domain as the `index.html` which reference it.
 

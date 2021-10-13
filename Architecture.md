@@ -7,11 +7,13 @@ Sauron programs always look something like this:
     +-------+
     | Model | <--- update ----.
     +-------+                  |
+        |                      |
         |                    .---.
-        |                   ( Msg )
-        V                    `---'
+      view                  ( Msg )
+        |                    `---'
+        V                      |
     +-------+                  |
-    |  View | ---- events ----'
+    | Html  | ---- events ----'
     +-------+
 ```
 Sauron program produces html Node tree to show on the screen.

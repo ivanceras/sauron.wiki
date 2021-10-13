@@ -220,18 +220,20 @@ Now that you have seen all the parts of a Sauron program, it may be a bit easier
 fit into the diagram we saw earlier:
 
 ```bob
-     .-------- Node ---------.
-    |                        |
-    |                        |
-    |                        V
-.--------.                .----------.
-| sauron |                | web      |
-`--------'                |   page   |
-    ^                     `----------'
-    |                        |
-     \                      /
-      `-------- Msg -------'
+
+    +-------+
+    | Model | <--- update ----.
+    +-------+                  |
+        |                      |
+        |                    .---.
+      view                  ( Msg )
+        |                    `---'
+        V                      |
+    +-------+                  |
+    | Html  | ---- events ----'
+    +-------+
 ```
+
 Sauron starts by rendering the initial value on screen. From there you enter into this loop:
 1. Wait for user input.
 2. Send a message to `update`
